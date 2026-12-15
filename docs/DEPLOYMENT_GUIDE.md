@@ -42,12 +42,22 @@ Redeploy after changing the environment variable. Vite values are baked into the
 
 Use a Python service such as Render, Railway, Fly.io, or a GPU provider. A Vercel frontend cannot provide the persistent PyTorch/YOLO runtime required by this project.
 
-Example service settings:
+The repository includes `render.yaml`, so the easiest path is:
+
+1. Open Render and choose **New → Blueprint**.
+2. Connect the GitHub repository.
+3. Select the repository and apply the blueprint.
+4. Add `CORS_ORIGINS` as `*` temporarily for testing, or set it to your final Vercel URL later.
+5. Add `API_KEY` if you want API protection.
+6. Deploy and copy the generated `onrender.com` URL.
+
+If configuring the service manually, use:
 
 ```text
-Root directory: backend
-Build command: pip install -r requirements.txt && pip install ultralytics
-Start command: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+Root directory: repository root
+Build command: pip install -r backend/requirements.txt && pip install -r backend/requirements-ai.txt
+Start command: python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT
+Environment variable: PYTHONPATH=backend
 ```
 
 For a CPU service, install CPU-compatible `torch` and `torchvision` before `ultralytics`. For a real-time production camera workload, use a GPU service instead. Upload `wastelens_mobilenetv3.pt` and `giz_yolo.pt` through the provider's private artifact storage or a release pipeline; do not commit them to normal Git history.

@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: wastelens-api
+    runtime: python
+    plan: free
+    buildCommand: pip install -r backend/requirements.txt && pip install -r backend/requirements-ai.txt
+    startCommand: python -m uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /api/health
+    envVars:
+      - key: PYTHONPATH
+        value: backend
+      - key: CORS_ORIGINS
+        sync: false
+      - key: API_KEY
+        sync: false
