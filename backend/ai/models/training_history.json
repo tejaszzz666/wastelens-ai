@@ -1,0 +1,62 @@
+{
+  "device": "cuda",
+  "seed": 42,
+  "splits": {
+    "train": 4386,
+    "validation": 940,
+    "test": 941
+  },
+  "class_distribution": {
+    "Battery": 1452,
+    "Cable / cord": 183,
+    "Keyboard": 684,
+    "Laptop": 528,
+    "Smartphone": 1123,
+    "Mouse": 1096,
+    "Circuit board / PCB": 1201
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.44494048013732795,
+      "train_accuracy": 0.8689010487916097,
+      "val_loss": 0.32390044281615854,
+      "val_accuracy": 0.9106382978723404
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.2516394549062602,
+      "train_accuracy": 0.9163246694026448,
+      "val_loss": 0.16443691490455828,
+      "val_accuracy": 0.9478723404255319
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.19352602468853639,
+      "train_accuracy": 0.9354765161878705,
+      "val_loss": 0.40646857391012475,
+      "val_accuracy": 0.8691489361702127
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.14402268543148075,
+      "train_accuracy": 0.9518923848609211,
+      "val_loss": 0.21498157684790328,
+      "val_accuracy": 0.9393617021276596
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.11656574747458057,
+      "train_accuracy": 0.9662562699498404,
+      "val_loss": 0.19788465319558027,
+      "val_accuracy": 0.9457446808510638
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.14175716204172942,
+      "train_accuracy": 0.9598723210214318,
+      "val_loss": 0.18127694979230774,
+      "val_accuracy": 0.9478723404255319
+    }
+  ]
+}

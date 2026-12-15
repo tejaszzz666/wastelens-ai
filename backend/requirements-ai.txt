@@ -1,0 +1,6 @@
+# Install separately when training or serving a local checkpoint.
+# Choose the official PyTorch wheel matching your CUDA/CPU environment first.
+torch
+torchvision
+opencv-python
+ultralytics

@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+pytest-cache-files-*/
+backend/*.db
+backend/uploads/*
+backend/ai/models/*.pt
+data/raw/
+data/yolo_giz/
+data/images/
+runs/
+yolo11n.pt
+frontend/node_modules/
+frontend/dist/
+frontend/.env
+*.log
