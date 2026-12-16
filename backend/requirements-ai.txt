@@ -1,6 +1,6 @@
-# Install separately when training or serving a local checkpoint.
-# Choose the official PyTorch wheel matching your CUDA/CPU environment first.
-torch
-torchvision
-opencv-python
-ultralytics
+# CPU-only runtime for Render's CPU web service.
+--extra-index-url https://download.pytorch.org/whl/cpu
+torch==2.5.1+cpu
+torchvision==0.20.1+cpu
+opencv-python-headless==4.10.0.84
+ultralytics==8.3.40
