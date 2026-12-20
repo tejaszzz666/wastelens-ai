@@ -11,7 +11,7 @@ import { ImageLab } from './ImageLab';
 const API = import.meta.env.PROD ? '' : (import.meta.env.VITE_API_URL || 'http://localhost:8000');
 type Assessment = { id:number; item_id:string; category:string; ai_prediction:string; user_confirmed_category:string|null; confidence:number|null; condition:string; weight_kg:number|null; recommendation:string; inference_status:string; created_at:string; };
 type Status = { available:boolean; status:string; device:string; model_name:string; model_version:string; message:string|null };
-async function api(path:string, options:RequestInit={}) { const response=await fetch(API+path,options); if(!response.ok) throw new Error(await response.text()); return response.json(); }
+async function api(path:string, options:RequestInit={}) { const response=await fetch(API+path,options); const text=await response.text(); let payload:any={}; try{payload=text?JSON.parse(text):{}}catch{throw new Error(`API returned ${response.status} ${response.statusText}: ${text.slice(0,160)||'empty response'}`)} if(!response.ok) throw new Error(payload.detail||payload.message||`API request failed (${response.status})`); return payload; }
 
 function App(){
   const [view,setView]=useState('Overview'); const [items,setItems]=useState<Assessment[]>([]); const [status,setStatus]=useState<Status|null>(null); const [busy,setBusy]=useState(false); const [error,setError]=useState('');
