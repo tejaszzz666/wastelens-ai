@@ -3,7 +3,7 @@ import { Camera, CameraOff, Check, Circle, FileCheck2, Info, Pause, Play, Rotate
 import { TAXONOMY } from './taxonomy';
 import './live-review.css';
 
-const API = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+const API = import.meta.env.PROD ? '' : (import.meta.env.VITE_API_URL || 'http://localhost:8000');
 type Prediction = { category:string; confidence:number|null; top_predictions?:{category:string;confidence:number}[]; model_name:string; model_version:string; inference_status:string; inference_timestamp?:string; is_genuine_model_inference?:boolean; message?:string };
 type Detection = { label:string; confidence:number; box:number[]; source?:string };
 type DetectionResult = { detections:Detection[]; image_width?:number; image_height?:number; inference_status:string; message?:string; available?:boolean; blocked_reason?:string; primary_classification?:Prediction };

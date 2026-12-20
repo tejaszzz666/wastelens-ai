@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { AlertTriangle, CheckCircle2, ImagePlus, LoaderCircle, ScanLine, Trash2, Upload } from 'lucide-react';
 import './image-lab.css';
 
-const API = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+const API = import.meta.env.PROD ? '' : (import.meta.env.VITE_API_URL || 'http://localhost:8000');
 type Prediction = { category:string; confidence:number|null; model_name:string; inference_status:string; is_genuine_model_inference?:boolean; message?:string };
 type Detection = { label:string; confidence:number; box:number[] };
 type DetectionResult = { detections:Detection[]; image_width?:number; image_height?:number; inference_status:string; message?:string; blocked_reason?:string; primary_classification?:Prediction };

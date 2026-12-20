@@ -8,7 +8,7 @@ import { TAXONOMY } from './taxonomy';
 import { HomeLanding } from './HomeLanding';
 import { ImageLab } from './ImageLab';
 
-const API = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+const API = import.meta.env.PROD ? '' : (import.meta.env.VITE_API_URL || 'http://localhost:8000');
 type Assessment = { id:number; item_id:string; category:string; ai_prediction:string; user_confirmed_category:string|null; confidence:number|null; condition:string; weight_kg:number|null; recommendation:string; inference_status:string; created_at:string; };
 type Status = { available:boolean; status:string; device:string; model_name:string; model_version:string; message:string|null };
 async function api(path:string, options:RequestInit={}) { const response=await fetch(API+path,options); if(!response.ok) throw new Error(await response.text()); return response.json(); }
