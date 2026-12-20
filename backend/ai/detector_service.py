@@ -1,4 +1,5 @@
 from datetime import datetime, timezone
+import os
 from pathlib import Path
 from typing import Any
 
@@ -27,8 +28,10 @@ class DetectorService:
                 self.load_error = "No GIZ YOLO checkpoint found; live boxes are unavailable."
                 return
             self.model = YOLO(str(checkpoint))
-            if guard_checkpoint.exists():
+            if guard_checkpoint.exists() and os.getenv("DISABLE_SCENE_GUARD", "false").lower() != "true":
                 self.guard_model = YOLO(str(guard_checkpoint))
+            if self.device == "cpu":
+                torch.set_num_threads(1)
             self.model_version = checkpoint.name
         except ImportError:
             self.load_error = "Install ultralytics to enable live object detection."
