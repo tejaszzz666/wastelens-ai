@@ -12,7 +12,7 @@ class Settings(BaseSettings):
     model_dir: Path = ROOT / "backend" / "ai" / "models"
     ai_confidence_threshold: float = 0.55
     max_upload_bytes: int = 10 * 1024 * 1024
-    cors_origins: str = "http://localhost:5173,http://localhost:3000"
+    cors_origins: str = "http://localhost:5173,http://localhost:3000,https://wastelens-ai-omega.vercel.app"
     api_key: str | None = None
 
     @property

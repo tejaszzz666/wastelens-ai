@@ -18,7 +18,7 @@ from ai.preprocessing import ALLOWED_TYPES
 
 
 app = FastAPI(title="WasteLens AI API", version="1.0.0")
-app.add_middleware(CORSMiddleware, allow_origins=settings.cors_list, allow_credentials=True, allow_methods=["*"], allow_headers=["*"])
+app.add_middleware(CORSMiddleware, allow_origins=settings.cors_list, allow_origin_regex=r"https://.*\.vercel\.app", allow_credentials=True, allow_methods=["*"], allow_headers=["*"])
 model_service = ModelService(settings.model_dir, settings.ai_confidence_threshold)
 detector_service = DetectorService(settings.model_dir)
 init_db()
