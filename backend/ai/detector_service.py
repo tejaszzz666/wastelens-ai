@@ -46,7 +46,7 @@ class DetectorService:
         image = Image.open(io.BytesIO(data)).convert("RGB")
         image_width, image_height = image.size
         if self.guard_model is not None:
-            guard = self.guard_model.predict(source=image, conf=0.35, classes=[0], device=self.device, verbose=False)[0]
+            guard = self.guard_model.predict(source=image, conf=0.35, classes=[0], device=self.device, imgsz=512, max_det=5, verbose=False)[0]
             if guard.boxes is not None and len(guard.boxes):
                 areas = []
                 for coordinates in guard.boxes.xyxy.tolist():
@@ -54,7 +54,7 @@ class DetectorService:
                     areas.append(max(0, x2 - x1) * max(0, y2 - y1) / max(1, image_width * image_height))
                 if max(areas, default=0) > 0.22:
                     return {"detections": [], "image_width": image_width, "image_height": image_height, "blocked_reason": "person_present", "inference_status": "rejected_scene", "inference_timestamp": datetime.now(timezone.utc).isoformat(), **self.get_status(), "message": "Human detected. Point the camera at one device or part."}
-        result = self.model.predict(source=image, conf=self.threshold, device=self.device, verbose=False)[0]
+        result = self.model.predict(source=image, conf=self.threshold, device=self.device, imgsz=512, max_det=10, verbose=False)[0]
         detections = []
         for box in result.boxes:
             coordinates = [round(float(value), 2) for value in box.xyxy[0].tolist()]
