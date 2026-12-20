@@ -76,10 +76,21 @@ async def detect(file: UploadFile = File(...), _: None = Depends(require_api_key
     data = await file.read()
     if len(data) > settings.max_upload_bytes:
         raise HTTPException(413, "Image exceeds the 10 MB upload limit.")
-    result = detector_service.predict(data)
-    if not result.get("blocked_reason"):
-        result["primary_classification"] = model_service.predict(data)
-    return result
+    try:
+        result = detector_service.predict(data)
+        if not result.get("blocked_reason"):
+            result["primary_classification"] = model_service.predict(data)
+        return result
+    except Exception as exc:
+        return {
+            "detections": [],
+            "inference_status": "error",
+            "message": f"Detector inference failed: {exc}",
+            "available": False,
+            "status": "error",
+            "model_name": "WasteLens GIZ YOLO",
+            "model_version": "unavailable",
+        }
 
 
 @app.post("/api/ai/feedback")
