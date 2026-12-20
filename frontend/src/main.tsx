@@ -15,7 +15,7 @@ async function api(path:string, options:RequestInit={}) { const response=await f
 
 function App(){
   const [view,setView]=useState('Overview'); const [items,setItems]=useState<Assessment[]>([]); const [status,setStatus]=useState<Status|null>(null); const [busy,setBusy]=useState(false); const [error,setError]=useState('');
-  const refresh=async()=>{try{setItems(await api('/api/assessments'));setStatus(await api('/api/ai/status'));setError('')}catch{setError('Backend unavailable. Start FastAPI on port 8000.')}};
+  const refresh=async()=>{try{setItems(await api('/api/assessments'));setStatus(await api('/api/ai/status'));setError('')}catch(error){setError(error instanceof Error?`Backend request failed: ${error.message}`:'Backend request failed. Check the API deployment.')}};
   useEffect(()=>{refresh()},[]);
   const create=async(event:React.FormEvent<HTMLFormElement>)=>{event.preventDefault();setBusy(true);try{await api('/api/assessments',{method:'POST',body:new FormData(event.currentTarget)});event.currentTarget.reset();await refresh();setView('Assessment History')}catch{setError('Could not save assessment. Check the image and fields.')}finally{setBusy(false)}};
   const remove=async(id:number)=>{if(confirm('Delete this assessment?')){await api(`/api/assessments/${id}`,{method:'DELETE'});refresh()}};
