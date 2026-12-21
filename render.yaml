@@ -13,5 +13,9 @@ services:
         sync: false
       - key: API_KEY
         sync: false
+      - key: MALLOC_ARENA_MAX
+        value: "2"
+      - key: OMP_NUM_THREADS
+        value: "1"
       - key: DISABLE_SCENE_GUARD
         value: "true"

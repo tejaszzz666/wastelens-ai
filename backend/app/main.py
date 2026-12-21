@@ -1,9 +1,11 @@
 import csv
 import io
 import secrets
+import threading
 from pathlib import Path
 from fastapi import Depends, FastAPI, File, Form, Header, HTTPException, UploadFile, status
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import Response, StreamingResponse
 from sqlalchemy import func
 from sqlalchemy.orm import Session
@@ -22,6 +24,13 @@ app.add_middleware(CORSMiddleware, allow_origins=settings.cors_list, allow_origi
 model_service = ModelService(settings.model_dir, settings.ai_confidence_threshold)
 detector_service = DetectorService(settings.model_dir)
 init_db()
+inference_lock = threading.Lock()
+
+
+def run_locked(predict_fn, data: bytes):
+    # One inference at a time keeps memory use flat on small instances.
+    with inference_lock:
+        return predict_fn(data)
 
 
 def require_api_key(x_api_key: str | None = Header(default=None)):
@@ -62,7 +71,7 @@ async def predict(file: UploadFile = File(...), _: None = Depends(require_api_ke
     if len(data) > settings.max_upload_bytes:
         raise HTTPException(413, "Image exceeds the 10 MB upload limit.")
     try:
-        return model_service.predict(data)
+        return await run_in_threadpool(run_locked, model_service.predict, data)
     except Exception as exc:
         return {"category": "Unknown / unsupported", "confidence": None, "top_predictions": [], "model_name": "Manual assessment",
                 "model_version": "n/a", "inference_status": "error", "is_genuine_model_inference": False,
@@ -77,9 +86,9 @@ async def detect(file: UploadFile = File(...), _: None = Depends(require_api_key
     if len(data) > settings.max_upload_bytes:
         raise HTTPException(413, "Image exceeds the 10 MB upload limit.")
     try:
-        result = detector_service.predict(data)
+        result = await run_in_threadpool(run_locked, detector_service.predict, data)
         if not result.get("blocked_reason"):
-            result["primary_classification"] = model_service.predict(data)
+            result["primary_classification"] = await run_in_threadpool(run_locked, model_service.predict, data)
         return result
     except Exception as exc:
         return {
