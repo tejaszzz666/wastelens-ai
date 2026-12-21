@@ -21,6 +21,9 @@ from ai.preprocessing import ALLOWED_TYPES
 
 app = FastAPI(title="WasteLens AI API", version="1.0.0")
 app.add_middleware(CORSMiddleware, allow_origins=settings.cors_list, allow_origin_regex=r"https://.*\.vercel\.app", allow_credentials=True, allow_methods=["*"], allow_headers=["*"])
+# Prefer the lightweight ONNX files when present; fall back to PyTorch otherwise.
+if all((settings.model_dir / name).exists() for name in ("wastelens_mobilenetv3.onnx", "giz_yolo.onnx")):
+    from ai.onnx_service import OnnxDetectorService as DetectorService, OnnxModelService as ModelService
 model_service = ModelService(settings.model_dir, settings.ai_confidence_threshold)
 detector_service = DetectorService(settings.model_dir)
 init_db()
